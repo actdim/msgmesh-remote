@@ -16,5 +16,5 @@
 - [ ] `(bug)` [no-transport-retry-loop](ISSUES/bug--no-transport-retry-loop.md)
 
 ## Done (recent)
-- [x] `(task)` [adopt-dev-config](ISSUES/done/task--adopt-dev-config.md)
-- [x] `(docs)` [kb-parity-and-pages](ISSUES/done/docs--kb-parity-and-pages.md)
+- [x] `(task)` [adopt-dev-config](ISSUES/done/2026/11/task--adopt-dev-config.md)
+- [x] `(docs)` [kb-parity-and-pages](ISSUES/done/2026/11/docs--kb-parity-and-pages.md)

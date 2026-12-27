@@ -1,18 +1,18 @@
 <!-- BEGIN ALONG-PROTOCOL root (managed by along-init - do not edit by hand) -->
 # ALONG-PROTOCOL v4.9.1
 
-This repo carries its own agent context, provider-agnostically. Follow it every session, whatever tool you are. This is the core; procedures (completion checklist, doc routing, merges, along-team, tool-use rules) live in `.along/PROTOCOL.md` - pull the section you need via `/along-kb-search`. A gate's error message carries its detail.
+This repo carries its own agent context. Follow it every session, whatever tool you are. This is the core; procedures (completion checklist, doc routing, merges, along-team, tool-use rules) live in `.along/PROTOCOL.md` - pull the section you need via `/along-kb-search`. A gate's error message carries its detail.
 
 ## Where state lives
 - **Nearest wins**: any folder may carry `AGENTS.md` + `.along/`; use NEAREST for your working area: nearest `.along/` > parent `.along/` > global config. A nested `.git` or `along init` makes a subproject.
-- **Read at session start** (not auto-loaded): `.along/ISSUES.md`, `.along/CONSTRAINTS.md`, your issue `.along/ISSUES/<type>--<slug>.md`; when relevant `.along/VISION.md`, `.along/GLOSSARY.md`. They reflect the state WHEN WRITTEN - verify named files/APIs/flags against the code.
+- **Read at session start** (not auto-loaded): `.along/ISSUES.md`, `.along/CONSTRAINTS.md`, your issue `.along/ISSUES/<type>--<slug>.md`; when relevant `.along/VISION.md`, `.along/GLOSSARY.md`. They may be stale: verify named files/APIs/flags against the code.
 - **Entities**: issues (`feat|bug|debt|task|docs|spike`), ADRs (`.along/DECISIONS/`, never edited - superseded), milestones, sessions. Keys `<type>--<slug>`, referenced by key, never by path; schemas in `docs/topic--domain-model.md`. Create them from intent unprompted (build/fix -> issue, blocked -> issue tagged `risk`, compare -> `spike` issue, release -> milestone).
 - **Projections** (`ISSUES.md`, `DECISIONS.md`, `CONSTRAINTS.md`, `docs/INDEX.md`) are compiled: on conflict take either side and re-run the sync.
-- **Authority & Discovery**: Entity location and plan approval come from the CLI (`along issue find <slug>`, `along plan status`) or issue front matter (`plan_status`). Projections are compiled overviews and may lag or omit subproject details. Before reporting an entity as missing, search all nested contexts with `along issue find <slug>`.
+- **Authority**: entity location and plan approval come from the CLI (`along issue find <slug>`, `along plan status`) or front matter (`plan_status`). Projections may lag or omit subprojects: ask the CLI before reporting an entity as missing.
 
 ## Anchor work to an issue
 1. Find or create the issue with `status: in-progress`; `along start <slug>` binds this session.
-2. Source edits unlock after the user approves the plan (`EnterPlanMode` -> `ExitPlanMode`, or `along plan approve --plan-file <path>` after their explicit yes). Questions get read-only answers.
+2. Write plans in `.along/ISSUES/<key>/plan.md` (no temp/scratch), `along plan draft`, show path. Source edits unlock after the user approves the plan (`ExitPlanMode` or `along plan approve` after yes). Questions read-only.
 3. Commit via `/along-commit`: bound to the slug, no AI `Co-Authored-By:` trailers.
 4. Finish with the completion checklist, ending in `along wrap <slug> --summary "..." (--decisions <ADR...> | --no-decisions)`.
 
@@ -23,12 +23,13 @@ Runtime hooks enforce these where installed; elsewhere (`along doctor` shows the
 - [gate: workspace-containment] - read/write inside the workspace (plus temp); other roots need `allowed_roots`; never credential stores.
 - [gate: projection-protection] - never hand-edit or hand-merge projections.
 - [gate: commit-issue-binding] - every commit names the active issue.
+- [gate: head-switch-drift] - switch branches only if the user asks; branch work: `along worktree create`.
 - [gate: issue-lifecycle] [gate: entity-reference-integrity] [gate: entity-deletion-protection] - close via `along wrap` / `along issue done`; rename or supersede, never delete a referenced entity.
 - [gate: doc-manual-lock] - `write_policy: manual` docs change only under a `docs--<slug>` issue.
 - [gate: rule-pack-protection] - never edit `.along/rules/**/*.md` (`along rules attach` owns them).
 - [gate: doc-routing-compliance] - ADR vs `README.md` vs `docs/topic--*.md` routing tree.
 - [gate: untracked-exports] - dashboards and `.along/diagnostics/` stay out of Git.
-- [gate: cli_safety] - file content via file tools, never heredocs or `python -c`; no global installs.
+- File content via file tools, never heredocs or `python -c`; no global installs; one state-changing `along` command per call (Auto Mode: `.along/PROTOCOL.md`).
 - [gate: team-step-active] [gate: team-reviews-before-stop] - an `along-team` blackboard holds you to its step loop.
 - [gate: test_before_stop] [gate: wrap_before_stop] [gate: projection_sync_before_stop] - before stopping: tests (per the approved verify policy) run after your last edit, session wrapped, projections synced.
 - [gate: unresolved_gate_denial] - a denied tool call is redone within the gate's rules or told to the user (`along gates ack`), never dropped silently; closing waits for their reply.
@@ -38,8 +39,8 @@ Runtime hooks enforce these where installed; elsewhere (`along doctor` shows the
 ## Judgment rules
 - Ground facts in code, `README.md` and `docs/`; no generic placeholders. Query `/along-kb-search` before reading whole docs; update affected `docs/topic--*.md` after non-trivial changes.
 - Use `/along-test`, `/along-build`, `/along-dev` before raw commands, with quiet flags. Review your diff and blast radius (`along graph-impact`).
-- Never delete or truncate docs, comments or code unless told; no stubs; check `git diff --stat` after batch edits. Verify written files parse. Tests stay hermetic.
-- Stay in scope: failures your issue did not cause (red at HEAD, untouched code) are reported and filed as an issue, never fixed under this one; never edit tests or fixtures to make them pass unless the issue is about them; bypass (`-n --reason`) only after the user's reply.
+- Never delete or truncate docs, comments or code unless told; check `git diff --stat` after batch edits. Verify written files parse. Tests stay hermetic.
+- Stay in scope: failures your issue did not cause (red at HEAD, untouched code) are reported and filed as an issue, never fixed under this one; never edit tests or fixtures to make them pass unless the issue is about them.
 - Scope > 3 files, crossing subsystems or refactoring core engines: route to `along-team`; plans MUST declare `Execution Mode: Direct` or `Role-Based`.
 - Treat the `along` CLI as a black box (`along <cmd> --help`, no engine source outside the Along repo); report its errors verbatim.
 <!-- END ALONG-PROTOCOL -->
