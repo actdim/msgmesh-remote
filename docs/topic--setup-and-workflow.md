@@ -27,7 +27,7 @@ msgmesh-remote/
 
 ## 2. Prerequisites & Installation
 
-- **Package manager**: `pnpm` (the mempart workspace pins `pnpm@10.30.3`)
+- **Package manager**: `pnpm` (the mempart workspace pins `pnpm@12.23.0`)
 - **TypeScript**: `^5.9.3`
 
 Inside the monorepo, install from `src/`:

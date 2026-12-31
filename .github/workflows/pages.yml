@@ -31,7 +31,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:
@@ -42,7 +42,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile --config.auto-install-peers=false
+        run: pnpm install --no-frozen-lockfile --config.auto-install-peers=false --config.strict-dep-builds=false
 
       - name: Copy root files to public
         run: |
