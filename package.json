@@ -1,6 +1,6 @@
 {
     "name": "@actdim/msgmesh-remote",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "Bidirectional remote transport, WebSocket bridge, and reconnect orchestration for @actdim/msgmesh.",
     "author": "Pavel Borodaev",
     "license": "MIT",
@@ -90,11 +90,11 @@
         "docs:preview": "vitepress preview docs"
     },
     "peerDependencies": {
-        "@actdim/msgmesh": ">=2.1.0",
+        "@actdim/msgmesh": ">=2.1.1",
         "rxjs": ">=7.8.0"
     },
     "devDependencies": {
-        "@actdim/dev-config": ">=2.1.0",
+        "@actdim/dev-config": ">=2.1.1",
         "@types/node": "^24.10.0",
         "prettier": "^3.9.6",
         "rxjs": "^7.8.2",
